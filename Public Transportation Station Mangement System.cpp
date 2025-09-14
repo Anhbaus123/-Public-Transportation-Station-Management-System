@@ -31,7 +31,7 @@ public:
     string getType() { return type; }
     int getCapacity() { return capacity; }
 
-    void addSchedule (string s)
+    void addSchedule (string s) // Thêm lịch trình
     {
         schedules.push_back(s);
         for (int i=0; i<schedules.size(); i ++)
@@ -40,7 +40,7 @@ public:
         }
         cout << "Added " << s << " successfully! " << endl;
     }
-    void cancelSchedules (string s)
+    void cancelSchedules (string s) // Hủy lịch trình
     {
         for (int i=0; i<schedules.size(); i++)
         {
@@ -56,7 +56,7 @@ public:
         }
         cout << "Cancelled " << s << " successfully!" << endl;
     }
-    void displayInfo()
+    void displayInfo() // Hiển thị thông tin trạm
     {
         cout << "Station Name: " << name << endl;
         cout << "Location: " << location << endl;
@@ -64,7 +64,45 @@ public:
         cout << "Capacity: " << capacity << endl;
         cout << "Schedules: " << endl;
     }
-
+    void displaySchedules() // Hiển thị lịch trình
+    {
+        for (int i=0; i<schedules.size(); i++)
+        {
+            cout << schedules[i] << endl;
+        }
+    }
+};
+class Vehicle
+{
+    protected:
+    string route; // Tuyến đường
+    string status; // Trạng thái (đang hoạt động, bảo trì, hỏng)
+    int capacity; // Sức chứa
+    public:
+    Vehicle(string r, string s, int c)
+    {
+        route = r;
+        status = s;
+        capacity = c;
+    }   
+    // Setter
+    void setRoute(string r) { route = r; }
+    void setStatus(string s) { status = s; }
+    void setCapacity(int c) { capacity = c; }
+    // Getter
+    string getRoute() { return route; }
+    string getStatus() { return status; }
+    int getCapacity() { return capacity; }
+    void assignStation(string s)  // Gán phương tiện cho trạm
+    {
+        cout << "Vehicle on " << route << " assigned to station " << s << endl;
+    }
+    void displayInfo() // Hiển thị thông tin phương tiện
+    {
+        cout << "Route: " << route << endl;
+        cout << "Status: " << status << endl;
+        cout << "Capacity: " << capacity << endl;
+    }
 };
 int main()
 {
@@ -73,6 +111,10 @@ int main()
     s1.addSchedule("Train A - 10:00 AM");
     s1.addSchedule("Train B - 11:00 AM");
     s1.cancelSchedules("Train A - 10:00 AM");
+    s1.displaySchedules();
+    Vehicle v1("Route 1", "Active", 100);
+    v1.displayInfo();
+    v1.assignStation("Central Station");
 
     return 0;
 }
